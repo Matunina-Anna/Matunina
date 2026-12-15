@@ -1,0 +1,4 @@
+s='Матюнина'
+v='аюияёуеоэе'
+cou=sum(1 for c in s.lower() if c in v)
+print((cou *15)%17)
