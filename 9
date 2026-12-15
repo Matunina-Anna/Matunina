@@ -1,0 +1,16 @@
+def top(text):
+    cl_text=text.lower().replace(" ","")
+    res={}
+    for i in cl_text:
+        if i in res:
+            res[i]=res[i]+1
+        else:
+            res[i]=1
+    pairs=list(res.items())
+    for a in range(len(pairs)):
+        for b in range(len(pairs)-1):
+            if pairs[b][1]<pairs[b+1][1]:
+                pairs[b],pairs[b+1]=pairs[b+1],pairs[b]
+    return pairs[:3]
+text='Пример строки для подсчета частоты символов'
+print(top(text))
